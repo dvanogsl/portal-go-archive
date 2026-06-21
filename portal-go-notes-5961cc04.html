@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hth · 继续遇见的地方</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fafaf7;
+            color: #2d2d2a;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .page {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 3.2rem 1.6rem 4.5rem;
+        }
+
+        /* hero 区 */
+        .hero {
+            margin-bottom: 4rem;
+            border-bottom: 1px solid #e2e0da;
+            padding-bottom: 2.8rem;
+        }
+
+        .hero__label {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #8d8b84;
+            margin-bottom: 0.6rem;
+            font-weight: 400;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 390;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            color: #1f1f1b;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            background: #eae7e0;
+            padding: 0 0.2rem;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: #5b5a55;
+            max-width: 600px;
+        }
+
+        /* 优势区 */
+        .strength-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.8rem 2.2rem;
+            margin: 3.8rem 0 3rem;
+        }
+
+        .strength-item {
+            border-top: 2px solid #d6d3cb;
+            padding-top: 1.2rem;
+        }
+
+        .strength-item h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            margin-bottom: 0.4rem;
+            color: #2a2a26;
+        }
+
+        .strength-item p {
+            font-size: 0.92rem;
+            color: #64635d;
+        }
+
+        /* 说明区 — 重温与标记 */
+        .note {
+            background: #f3f1ec;
+            border-radius: 18px;
+            padding: 2.2rem 2rem;
+            margin: 3rem 0 3.2rem;
+        }
+
+        .note h2 {
+            font-size: 1.5rem;
+            font-weight: 380;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.2rem;
+            color: #1f1f1b;
+        }
+
+        .note p {
+            color: #494843;
+            margin-bottom: 1.2rem;
+            font-size: 0.98rem;
+        }
+
+        .note p:last-child {
+            margin-bottom: 0;
+        }
+
+        .note a {
+            color: #3b5e4c;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            transition: color 0.2s;
+        }
+
+        .note a:hover {
+            color: #1f3b2c;
+        }
+
+        /* FAQ 摘要 */
+        .faq-summary {
+            margin: 3.2rem 0 2.8rem;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.25rem;
+            font-weight: 430;
+            color: #1f1f1b;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.4rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.6rem;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 500;
+            font-size: 1rem;
+            color: #2f2e2a;
+            margin-bottom: 0.25rem;
+        }
+
+        .faq-item p {
+            font-size: 0.93rem;
+            color: #5d5c56;
+            margin-left: 0.1rem;
+        }
+
+        /* 底部链接 */
+        .footer-links {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e0da;
+            font-size: 0.9rem;
+            color: #6c6b65;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 2rem;
+            align-items: baseline;
+        }
+
+        .footer-links a {
+            color: #4b6a55;
+            text-decoration: none;
+            border-bottom: 1px dotted #c2bfb6;
+            padding-bottom: 1px;
+            transition: border-color 0.2s;
+        }
+
+        .footer-links a:hover {
+            border-bottom-color: #4b6a55;
+        }
+
+        .footer-links .dot {
+            color: #b7b4ab;
+        }
+
+        @media (max-width: 520px) {
+            .page {
+                padding: 2rem 1.2rem 3.2rem;
+            }
+            .hero h1 {
+                font-size: 1.9rem;
+            }
+            .strength-grid {
+                gap: 1.2rem;
+            }
+            .note {
+                padding: 1.6rem 1.4rem;
+            }
+            .footer-links {
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- hero -->
+        <div class="hero">
+            <span class="hero__label">· 再次遇见的地方</span>
+            <h1>你曾经到过 <em>hth</em>，<br>它值得你再次收藏。</h1>
+            <p>有些页面只适合路过一次，而另一些地方，适合留下来、记住它，并在需要的时候重新打开。我们把后者称为「收藏的节点」。</p>
+        </div>
+
+        <!-- 优势区: 围绕持续关注和收藏 -->
+        <div class="strength-grid">
+            <div class="strength-item">
+                <h3>保存书签，而不是记忆</h3>
+                <p>浏览器里存一个链接，比试图记住某个路径可靠得多。把 <a href="https://portal-go-hth.com" style="color:#3b5e4c;text-decoration:underline;text-underline-offset:2px;">hth</a> 放在收藏夹，它就一直在这里。</p>
+            </div>
+            <div class="strength-item">
+                <h3>每次回访，都更熟悉</h3>
+                <p>界面会微调，内容会更新，但核心的入口保持稳定。反复访问带来的不是重复，而是对节奏的适应。</p>
+            </div>
+            <div class="strength-item">
+                <h3>零噪音的环境</h3>
+                <p>没有弹窗、没有浮层催促你注册。页面只想安静地提供一个可靠的路径，等你准备好了再操作。</p>
+            </div>
+        </div>
+
+        <!-- 说明区：再次访问与收藏的场景 -->
+        <div class="note">
+            <h2>收藏一个地方，像留一个便签</h2>
+            <p>我们设计这个页面时想的是：有人或许在几周前第一次打开过 <a href="https://portal-go-hth.com">hth</a>，后来关闭了标签页，却还记得这里。但记忆会模糊，地址栏输入的内容可能出错。收藏是更温和的方式——点一下星标，或者把链接拖到书签栏，下次回来时就不会迷路。</p>
+            <p>如果你已经是第二次或第三次看到这个页面，说明你正在主动建立一种「数字地点感」。持续关注一个地方，不是因为被催促，而是因为它恰好符合你某个长期的需要。这里不需要口号，只需要稳定的存在。</p>
+        </div>
+
+        <!-- FAQ 摘要 -->
+        <div class="faq-summary">
+            <h2>常见想法 · 简短回应</h2>
+            <div class="faq-item">
+                <strong>“我上次来过，但忘了具体做什么”</strong>
+                <p>没关系。每次打开都是同一组入口，界面结构不会大幅挪动。你可以在 hth 上重新熟悉，就像翻开一本折过角的书。</p>
+            </div>
+            <div class="faq-item">
+                <strong>“为什么要收藏这个页面？”</strong>
+                <p>因为你可能不会每天都需要它，但当你需要时，直接输入网址或点一下书签，比搜索更省力。收藏是对未来自己的体贴。</p>
+            </div>
+            <div class="faq-item">
+                <strong>“页面内容会频繁变化吗？”</strong>
+                <p>核心导航和说明保持稳定，细节部分会随阶段调整。如果你隔几周回来，可能会注意到一些细微的改进——但不会让你感到陌生。</p>
+            </div>
+        </div>
+
+        <!-- 底部链接 -->
+        <div class="footer-links">
+            <span>再次访问 <a href="https://portal-go-hth.com">hth</a></span>
+            <span class="dot">·</span>
+            <span>书签收藏指南 · 持续关注</span>
+            <span class="dot">·</span>
+            <span>页面版本 · 73d1</span>
+        </div>
+    </div>
+</body>
+</html>
