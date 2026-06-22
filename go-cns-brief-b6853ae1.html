@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快速识别 · hth · 服务介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f9fc;
+            color: #1e2b3c;
+            line-height: 1.6;
+            padding: 0 1rem 3rem;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        /* Hero */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 0 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #0c2f3e;
+            background: linear-gradient(135deg, #0b4956 0%, #1f7a6c 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 1.2rem auto 2rem;
+            font-size: 1.15rem;
+            color: #3e5a69;
+            background: rgba(255,255,255,0.6);
+            padding: 0.8rem 1.4rem;
+            border-radius: 40px;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 2px 8px rgba(0,80,70,0.05);
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: #d4eeea;
+            border: 1px solid #a7d3cc;
+            color: #0f4c4a;
+            padding: 0.35rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+
+        /* 网格卡片容器 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.8rem 1.4rem;
+            box-shadow: 0 4px 14px rgba(0,60,60,0.04), 0 1px 3px rgba(0,40,40,0.03);
+            border: 1px solid #e3f0ed;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(0,90,80,0.08);
+            border-color: #b7dbd3;
+        }
+
+        .card .icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.4rem;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0b3f44;
+            margin-bottom: 0.6rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #34555f;
+        }
+
+        .card-highlight {
+            background: #e7f3f0;
+            border: 1px solid #95c7bd;
+        }
+
+        /* 说明区 - 左右布局 */
+        .explain {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            margin: 2.8rem 0 2rem;
+            background: #ffffffd9;
+            padding: 2rem 2rem 2.2rem;
+            border-radius: 32px;
+            backdrop-filter: blur(4px);
+            border: 1px solid #cee6e0;
+        }
+
+        .explain-text {
+            flex: 1.3;
+            min-width: 240px;
+        }
+
+        .explain-text h2 {
+            font-size: 1.7rem;
+            font-weight: 550;
+            color: #0a424b;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.3px;
+        }
+
+        .explain-text p {
+            margin-bottom: 1rem;
+            color: #2b4f5a;
+        }
+
+        .explain-text a {
+            color: #1a7e71;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #8dc0b5;
+        }
+
+        .explain-text a:hover {
+            border-bottom-style: solid;
+            color: #0c5b4f;
+        }
+
+        .explain-note {
+            flex: 1;
+            min-width: 180px;
+            background: #edf7f4;
+            border-radius: 24px;
+            padding: 1.4rem 1.6rem;
+            border-left: 4px solid #42a18c;
+            align-self: center;
+        }
+
+        .explain-note p {
+            font-size: 0.95rem;
+            color: #1d4d4a;
+        }
+
+        .explain-note strong {
+            color: #0f4e47;
+        }
+
+        /* FAQ 摘要 */
+        .faq-summary {
+            margin: 2.5rem 0 1.8rem;
+        }
+
+        .faq-summary h2 {
+            font-size: 1.6rem;
+            font-weight: 540;
+            color: #0a3b41;
+            margin-bottom: 1.2rem;
+            padding-left: 0.2rem;
+            border-left: 6px solid #3fa08b;
+            padding-left: 0.8rem;
+        }
+
+        .faq-item {
+            background: #ffffff;
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.8rem;
+            border-radius: 18px;
+            border: 1px solid #d5e7e2;
+            box-shadow: 0 1px 4px rgba(0,60,50,0.03);
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            color: #0f4b4a;
+            margin-bottom: 0.3rem;
+            font-size: 1.03rem;
+        }
+
+        .faq-item p {
+            color: #3f5f69;
+            font-size: 0.94rem;
+            margin: 0;
+        }
+
+        /* 底部链接 */
+        .footer-links {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #cde0db;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 2rem;
+            font-size: 0.95rem;
+            color: #3e6a6a;
+        }
+
+        .footer-links a {
+            color: #1a7468;
+            text-decoration: none;
+            border-bottom: 1px dotted #aecfc5;
+        }
+
+        .footer-links a:hover {
+            border-bottom: 1px solid #1f6a5e;
+        }
+
+        .footer-links span {
+            opacity: 0.7;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                padding: 0.6rem 1rem;
+            }
+
+            .explain {
+                padding: 1.6rem 1.2rem;
+                gap: 1.5rem;
+            }
+
+            .grid-cards {
+                gap: 1rem;
+            }
+
+            .card {
+                padding: 1.4rem 1.1rem;
+            }
+
+            .faq-item {
+                padding: 0.9rem 1.2rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 2.5rem 0 1.5rem;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* 点缀 */
+        .dot-accent {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #3da18b;
+            border-radius: 20px;
+            margin: 0 0.3rem 0 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="badge">🟢 一眼识别 · 轻量导航</div>
+            <h1>hth · 网站用途速览</h1>
+            <p>当你打开一个链接，最先想知道的就是「这是什么、我能用它做什么」。我们为 <strong>go-cns-hth.com</strong> 整理了一份清晰的功能说明，帮你快速判断是否匹配自己的需求。</p>
+        </section>
+
+        <!-- 优势区：网格卡片 -->
+        <div class="grid-cards">
+            <div class="card">
+                <span class="icon">🔍</span>
+                <h3>目的明确</h3>
+                <p>无需反复猜测，从首页结构即可了解核心服务方向，节省每一次访问的决策时间。</p>
+            </div>
+            <div class="card card-highlight">
+                <span class="icon">🧭</span>
+                <h3>操作直接</h3>
+                <p>主要路径和功能入口都在显眼位置，减少多余跳转，让动作路径更短。</p>
+            </div>
+            <div class="card">
+                <span class="icon">📋</span>
+                <h3>信息轻量</h3>
+                <p>避免过度堆砌，只展示与你最相关的内容模块，阅读负担小。</p>
+            </div>
+            <div class="card">
+                <span class="icon">🔄</span>
+                <h3>持续优化</h3>
+                <p>页面结构跟随使用反馈调整，保持逻辑清晰，减少认知摩擦。</p>
+            </div>
+        </div>
+
+        <!-- 说明区：从用户角度解释网站用途 -->
+        <section class="explain">
+            <div class="explain-text">
+                <h2>你想快速识别什么？</h2>
+                <p>许多用户第一次来到 <strong>go-cns-hth.com</strong> 时，都希望用最短的时间搞清楚：<br>
+                ▸ 这个网站提供什么服务？<br>
+                ▸ 是否与我现在关心的事情有关？<br>
+                ▸ 如何开始第一步？</p>
+                <p>我们的思路是：把用途说明融入页面本身。不需要翻遍菜单或帮助文档——首页的几个区域就已经给出了答案。你可以把 <a href="https://go-cns-hth.com">hth</a> 当作一个快速锚点，从那里了解核心定位。页面内容围绕真实使用场景展开，不堆砌无关信息。</p>
+                <p>无论是第一次打开还是再次回来，你都能基于清晰的模块标题和卡片描述，在几秒内做出判断。</p>
+            </div>
+            <div class="explain-note">
+                <p><strong>💡 一点提示</strong><br>
+                如果你发现某个具体模块的用途不够明显，可以留意卡片左上角的小图标和关键词，它们会提示该区域的主要意图。整体逻辑是从「这是什么」到「对我有什么用」的自然过渡。</p>
+            </div>
+        </section>
+
+        <!-- FAQ 摘要 -->
+        <section class="faq-summary">
+            <h2>常见疑问 (摘要)</h2>
+            <div class="faq-item">
+                <strong>❔ 我如何确认这个页面是否适合我？</strong>
+                <p>从 hero 区的概括、卡片描述到说明文字，都在回答同一个问题：网站用来做什么。如果你关心轻量、直接的信息呈现，那这里的设计就是为此准备的。</p>
+            </div>
+            <div class="faq-item">
+                <strong>❔ 页面里的链接会把我带到别处吗？</strong>
+                <p>部分文字链接指向网站内部或相关说明位置，比如文中提到的 <a href="https://go-cns-hth.com">hth</a> 就是其中一个参考点。所有链接都服务于更清楚地解释用途，不会突兀跳转。</p>
+            </div>
+            <div class="faq-item">
+                <strong>❔ 移动端看起来怎么样？</strong>
+                <p>卡片和说明区都做了响应式适配，在手机或平板上会自动调整间距和字号，保持阅读流畅。按钮和可点击区域也留出了足够操作空间。</p>
+            </div>
+        </section>
+
+        <!-- 底部链接 -->
+        <div class="footer-links">
+            <span>了解更多：</span>
+            <a href="https://go-cns-hth.com">hth</a>
+            <a href="#">服务说明</a>
+            <a href="#">使用指引</a>
+            <span class="dot-accent"></span>
+            <span style="color: #527a7a;">© 简洁索引 · 真实用途</span>
+        </div>
+    </div>
+</body>
+</html>
